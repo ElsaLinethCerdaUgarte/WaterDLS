@@ -10,6 +10,7 @@ export default function Inicio() {
 
 const styles = StyleSheet.create({
   container: {
+    backgroundColor: "#E1F5FE",
     flex: 1,
     justifyContent: "center",
     alignItems: "center",

@@ -1,7 +1,8 @@
 import { db } from "./database";
 
 export const runMigrations = async () => {
-  (await db).execAsync(`
+  const database = await db; // Esperamos la conexión
+  (await database).execAsync(`
 CREATE TABLE IF NOT EXISTS productos (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   nombre TEXT NOT NULL,
