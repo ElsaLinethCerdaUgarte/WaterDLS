@@ -4,7 +4,7 @@ import { runMigrations } from "../database/migrations";
 
 export default function RootLayout() {
   useEffect(() => {
-    runMigrations;
+    runMigrations();
   }, []);
   return <Stack screenOptions={{ headerShown: false }} />;
 }
