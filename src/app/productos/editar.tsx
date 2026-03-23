@@ -1,0 +1,115 @@
+import { Alert, Button, StyleSheet, Text } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import InputFiled from "../../components/InputFiled";
+import { useEffect, useState } from "react";
+import { ProductRepository } from "../../database/repositories/productRepository";
+import { router, useLocalSearchParams } from "expo-router";
+
+interface Producto {
+  id: number;
+  nombre: string;
+  precio: number;
+  stock: number;
+}
+
+export default function EditarProductos() {
+  const { id } = useLocalSearchParams();
+  const [nombre, setNombre] = useState("");
+  const [precio, setPrecio] = useState("");
+  const [stock, setStock] = useState("");
+
+  const validar = () => {
+    if (!nombre.trim()) {
+      Alert.alert("Error", "El nombre del producto es obligatorio.");
+      return false;
+    }
+    if (!precio.trim() || isNaN(Number(precio)) || Number(precio) <= 0) {
+      Alert.alert("Error", "El precio debe ser un número mayor que 0.");
+      return false;
+    }
+    if (!stock.trim() || isNaN(Number(stock)) || Number(stock) < 0) {
+      Alert.alert(
+        "Error",
+        "El stock debe ser un número mayor que o igual a 0."
+      );
+      return false;
+    }
+    return true;
+  };
+
+  const guardar = async () => {
+    if (!validar()) return;
+    try {
+      const isUnique = await ProductRepository.isNameUnique(nombre, Number(id));
+      if (!isUnique) {
+        Alert.alert(
+          "Error",
+          "El nombre del producto ya existe. Por favor, elige otro."
+        );
+        return;
+      }
+
+      await ProductRepository.update(
+        Number(id),
+        nombre,
+        Number(precio),
+        Number(stock)
+      );
+      Alert.alert("Éxito", "Producto actualizado exitosamente.");
+    } catch (error) {
+      Alert.alert("Error", "Hubo un error al actualizar el producto.");
+    }
+    router.back();
+  };
+
+  useEffect(() => {
+    const loadProducto = async () => {
+      if (id) {
+        const producto = (await ProductRepository.getById(
+          Number(id)
+        )) as Producto;
+
+        if (producto) {
+          setNombre(producto.nombre);
+          setPrecio(producto.precio.toString());
+          setStock(producto.stock.toString());
+        }
+      }
+    };
+    loadProducto();
+  }, []);
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <Text style={styles.title}>Nuevo Producto</Text>
+      <InputFiled
+        placeholder="Nombre"
+        value={nombre}
+        onChangeText={setNombre}
+      />
+      <InputFiled
+        placeholder="Precio"
+        value={precio}
+        onChangeText={setPrecio}
+      />
+      <InputFiled placeholder="Stock" value={stock} onChangeText={setStock} />
+
+      <Button title="Guardar Producto" onPress={guardar} />
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: "#E1F5FE",
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: "bold",
+    marginBottom: 40,
+    textAlign: "center",
+    color: "#0288D1",
+  },
+});

@@ -1,14 +1,53 @@
-import { Button, StyleSheet, Text } from "react-native";
+import { Alert, Button, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import InputFiled from "../../components/InputFiled";
 import { useState } from "react";
+import { ProductRepository } from "../../database/repositories/productRepository";
+import { router } from "expo-router";
 
 export default function CrearProductos() {
   const [nombre, setNombre] = useState("");
   const [precio, setPrecio] = useState("");
   const [stock, setStock] = useState("");
 
-  const guardar = () => {};
+  const validar = () => {
+    if (!nombre.trim()) {
+      Alert.alert("Error", "El nombre del producto es obligatorio.");
+      return false;
+    }
+    if (!precio.trim() || isNaN(Number(precio)) || Number(precio) <= 0) {
+      Alert.alert("Error", "El precio debe ser un número mayor que 0.");
+      return false;
+    }
+    if (!stock.trim() || isNaN(Number(stock)) || Number(stock) < 0) {
+      Alert.alert(
+        "Error",
+        "El stock debe ser un número mayor que o igual a 0."
+      );
+      return false;
+    }
+    return true;
+  };
+
+  const guardar = async () => {
+    if (!validar()) return;
+    try {
+      const isUnique = await ProductRepository.isNameUnique(nombre);
+      if (!isUnique) {
+        Alert.alert(
+          "Error",
+          "El nombre del producto ya existe. Por favor, elige otro."
+        );
+        return;
+      }
+
+      await ProductRepository.create(nombre, Number(precio), Number(stock));
+      Alert.alert("Éxito", "Producto creado exitosamente.");
+    } catch (error) {
+      Alert.alert("Error", "Hubo un error al crear el producto.");
+    }
+    router.back();
+  };
 
   return (
     <SafeAreaView style={styles.container}>

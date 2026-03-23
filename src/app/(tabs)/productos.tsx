@@ -1,9 +1,9 @@
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ProductRepository } from "../../database/repositories/productRepository";
-import { Button, FlatList, StyleSheet, Text, View } from "react-native";
-import { useEffect, useState } from "react";
+import { Alert, Button, FlatList, StyleSheet, Text, View } from "react-native";
+import { useCallback, useEffect, useState } from "react";
 import { ProductCard } from "../../components/ProductCard";
-import { router } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 
 interface Producto {
   id: number;
@@ -14,9 +14,26 @@ interface Producto {
 
 export default function Productos() {
   const [productos, setProductos] = useState<Producto[]>([]);
-  const crearProducto = () => {
-    ProductRepository.create("Botella Agua 500ml", 20, 100);
-    console.log("Producto creado");
+
+  const eliminarProducto = async (id: number) => {
+    Alert.alert(
+      "Eliminar Producto",
+      "¿Estás seguro de que deseas eliminar este producto?",
+      [
+        {
+          text: "Cancelar",
+          style: "cancel",
+        },
+        {
+          text: "Eliminar",
+          style: "destructive",
+          onPress: async () => {
+            await ProductRepository.delete(id);
+            loadProductos(); // Recargar la lista después de eliminar
+          },
+        },
+      ]
+    );
   };
 
   const loadProductos = async () => {
@@ -24,9 +41,11 @@ export default function Productos() {
     setProductos(data);
   };
 
-  useEffect(() => {
-    loadProductos();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      loadProductos();
+    }, [])
+  );
 
   return (
     <SafeAreaView style={styles.container}>
@@ -38,7 +57,13 @@ export default function Productos() {
       <FlatList
         data={productos}
         keyExtractor={(item: Producto) => item.id.toString()}
-        renderItem={({ item }) => <ProductCard product={item} />}
+        renderItem={({ item }) => (
+          <ProductCard
+            product={item}
+            onDelete={eliminarProducto}
+            onEdit={(id) => router.push(`/productos/editar?id=${id}`)}
+          />
+        )}
       />
     </SafeAreaView>
   );
