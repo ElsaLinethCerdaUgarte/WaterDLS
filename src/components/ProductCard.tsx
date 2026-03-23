@@ -8,7 +8,17 @@ interface Product {
   stock: number;
 }
 
-export const ProductCard = ({ product }: Product) => {
+interface ProductCardProps {
+  product: Product;
+  onDelete: (id: number) => void;
+  onEdit: (id: number) => void;
+}
+
+export const ProductCard = ({
+  product,
+  onDelete,
+  onEdit,
+}: ProductCardProps) => {
   return (
     <View style={styles.card}>
       <View style={{ marginLeft: 10 }}>
@@ -17,10 +27,10 @@ export const ProductCard = ({ product }: Product) => {
         <Text> stock: {product.stock}</Text>
       </View>
       <View style={styles.actions}>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={() => onEdit(product.id)}>
           <MaterialIcons name="edit" size={24} color="#0288D1" />
         </TouchableOpacity>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={() => onDelete(product.id)}>
           <MaterialIcons name="delete" size={24} color="#F38321" />
         </TouchableOpacity>
       </View>
