@@ -12,6 +12,14 @@ export const ProductRepository = {
     return database.getFirstAsync(`SELECT * FROM productos WHERE id = ?`, [id]);
   },
 
+  async search(term: string) {
+    const database = await db;
+    const like = `%${term}%`;
+    return database.getAllAsync(`SELECT * FROM productos WHERE nombre LIKE ?`, [
+      like,
+    ]);
+  },
+
   async create(nombre: string, precio: number, stock: number) {
     const database = await db;
     await database.runAsync(
