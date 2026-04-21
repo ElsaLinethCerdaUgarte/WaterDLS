@@ -1,4 +1,4 @@
-import { Alert, Button, StyleSheet, Text } from "react-native";
+import { Alert, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import InputFiled from "../../components/InputFiled";
 import { useEffect, useState } from "react";
@@ -81,7 +81,7 @@ export default function EditarProductos() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.title}>Nuevo Producto</Text>
+      <Text style={styles.title}>Editar Producto</Text>
       <InputFiled
         placeholder="Nombre"
         value={nombre}
@@ -94,7 +94,11 @@ export default function EditarProductos() {
       />
       <InputFiled placeholder="Stock" value={stock} onChangeText={setStock} />
 
-      <Button title="Guardar Producto" onPress={guardar} />
+      <View style={styles.buttonWrapper}>
+        <TouchableOpacity style={styles.roundedButton} onPress={guardar}>
+          <Text style={styles.buttonText}>ACTUALIZAR PRODUCTO</Text>
+        </TouchableOpacity>
+      </View>
     </SafeAreaView>
   );
 }
@@ -102,14 +106,36 @@ export default function EditarProductos() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 10,
+    padding: 20,
     backgroundColor: "#E1F5FE",
   },
   title: {
-    fontSize: 20,
+    fontSize: 24,
     fontWeight: "bold",
     marginBottom: 40,
     textAlign: "center",
     color: "#0288D1",
+  },
+  buttonWrapper: {
+    marginTop: 30,
+    alignItems: "center",
+  },
+  roundedButton: {
+    backgroundColor: "#0288D1",
+    width: "100%",
+    height: 50,
+    borderRadius: 10,
+    justifyContent: "center",
+    alignItems: "center",
+    elevation: 4,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 3,
+  },
+  buttonText: {
+    color: "#FFFFFF",
+    fontSize: 16,
+    fontWeight: "bold",
   },
 });

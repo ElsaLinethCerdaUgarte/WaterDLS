@@ -1,4 +1,4 @@
-import { Alert, Button, StyleSheet, Text } from "react-native";
+import { Alert, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import InputFiled from "../../components/InputFiled";
 import { useState } from "react";
@@ -85,7 +85,15 @@ export default function CrearCliente() {
         onChangeText={setSaldoEnvases}
       />
 
-      <Button title="Guardar Cliente" onPress={guardar} />
+      <View style={styles.buttonWrapper}>
+        <TouchableOpacity
+          style={styles.roundedButton}
+          onPress={guardar}
+          activeOpacity={0.8}
+        >
+          <Text style={styles.buttonText}>GUARDAR CLIENTE</Text>
+        </TouchableOpacity>
+      </View>
     </SafeAreaView>
   );
 }
@@ -93,14 +101,36 @@ export default function CrearCliente() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 10,
+    padding: 20,
     backgroundColor: "#E1F5FE",
   },
   title: {
-    fontSize: 20,
+    fontSize: 24,
     fontWeight: "bold",
     marginBottom: 40,
     textAlign: "center",
     color: "#0288D1",
+  },
+  buttonWrapper: {
+    marginTop: 30,
+    alignItems: "center",
+  },
+  roundedButton: {
+    backgroundColor: "#0288D1",
+    width: "100%",
+    height: 50,
+    borderRadius: 10,
+    justifyContent: "center",
+    alignItems: "center",
+    elevation: 4,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 3,
+  },
+  buttonText: {
+    color: "#FFFFFF",
+    fontSize: 16,
+    fontWeight: "bold",
   },
 });
