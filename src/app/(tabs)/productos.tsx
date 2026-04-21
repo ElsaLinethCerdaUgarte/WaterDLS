@@ -7,10 +7,13 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  View,
+  TouchableOpacity,
 } from "react-native";
 import { useCallback, useState } from "react";
-import { ProductCard } from "../../components/ProductCard";
 import { router, useFocusEffect } from "expo-router";
+import { ManagementCard } from "../../components/ManagementCard";
+import { MaterialIcons } from "@expo/vector-icons";
 
 interface Producto {
   id: number;
@@ -28,10 +31,7 @@ export default function Productos() {
       "Eliminar Producto",
       "¿Estás seguro de que deseas eliminar este producto?",
       [
-        {
-          text: "Cancelar",
-          style: "cancel",
-        },
+        { text: "Cancelar", style: "cancel" },
         {
           text: "Eliminar",
           style: "destructive",
@@ -72,29 +72,56 @@ export default function Productos() {
     <SafeAreaView style={styles.container}>
       <Text style={styles.title}>Productos</Text>
 
-      <TextInput
-        style={styles.searchInput}
-        placeholder="Buscar por nombre..."
-        value={busqueda}
-        onChangeText={handleSearch}
-      />
+      {/* Solo se actualiza el buscador */}
+      <View style={styles.searchSection}>
+        <MaterialIcons
+          name="search"
+          size={24}
+          color="#0288D1"
+          style={styles.searchIcon}
+        />
+        <TextInput
+          style={styles.searchInput}
+          placeholder="Buscar por nombre..."
+          value={busqueda}
+          onChangeText={handleSearch}
+          placeholderTextColor="#666"
+        />
+        {busqueda.length > 0 && (
+          <TouchableOpacity onPress={() => handleSearch("")}>
+            <MaterialIcons name="close" size={20} color="#666" />
+          </TouchableOpacity>
+        )}
+      </View>
 
-      <Button
-        title="Nuevo Producto"
-        onPress={() => router.push("/productos/crear")}
-      />
+      <View style={styles.buttonContainer}>
+        <TouchableOpacity
+          style={styles.mainButton}
+          onPress={() => router.push("/productos/crear")}
+        >
+          <Text style={styles.mainButtonText}>NUEVO PRODUCTO</Text>
+        </TouchableOpacity>
+      </View>
 
       <FlatList
         data={productos}
         keyExtractor={(item: Producto) => item.id.toString()}
         renderItem={({ item }) => (
-          <ProductCard
-            product={item}
-            onDelete={eliminarProducto}
+          <ManagementCard
+            id={item.id}
+            title={item.nombre}
+            details={[
+              { label: "Precio", value: `C$${item.precio.toFixed(2)}` },
+              {
+                label: "Stock",
+                value: item.stock,
+                highlight: item.stock <= 5,
+              },
+            ]}
             onEdit={(id) => router.push(`/productos/editar?id=${id}`)}
+            onDelete={eliminarProducto}
           />
         )}
-        style={{ marginTop: 10 }}
       />
     </SafeAreaView>
   );
@@ -111,12 +138,43 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     color: "#2C2C2C",
   },
-  searchInput: {
+  searchSection: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#fff",
     borderWidth: 2,
     borderColor: "#0288D1",
-    padding: 12,
     borderRadius: 10,
-    backgroundColor: "#fff",
     marginVertical: 10,
+    paddingHorizontal: 10,
+  },
+  searchIcon: {
+    marginRight: 5,
+  },
+  searchInput: {
+    flex: 1,
+    paddingVertical: 10,
+    fontSize: 16,
+    color: "#333",
+  },
+  buttonContainer: {
+    marginVertical: 15,
+  },
+  mainButton: {
+    backgroundColor: "#0288D1",
+    borderRadius: 10,
+    height: 50,
+    justifyContent: "center",
+    alignItems: "center",
+    elevation: 3,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 3,
+  },
+  mainButtonText: {
+    color: "#FFFFFF",
+    fontWeight: "bold",
+    fontSize: 16,
   },
 });

@@ -7,11 +7,13 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  TouchableOpacity,
   View,
 } from "react-native";
 import { useCallback, useState } from "react";
-import { ClienteCard } from "../../components/ClienteCard";
 import { router, useFocusEffect } from "expo-router";
+import { ManagementCard } from "../../components/ManagementCard";
+import { MaterialIcons } from "@expo/vector-icons";
 
 interface Cliente {
   id: number;
@@ -74,29 +76,56 @@ export default function Clientes() {
     <SafeAreaView style={styles.container}>
       <Text style={styles.title}>Clientes</Text>
 
-      <TextInput
-        style={styles.searchInput}
-        placeholder="Buscar por nombre o teléfono ..."
-        value={busqueda}
-        onChangeText={handleSearch}
-      />
+      <View style={styles.searchSection}>
+        <MaterialIcons
+          name="search"
+          size={24}
+          color="#0288D1"
+          style={styles.searchIcon}
+        />
+        <TextInput
+          style={styles.searchInput}
+          placeholder="Buscar por nombre o teléfono ..."
+          value={busqueda}
+          onChangeText={handleSearch}
+          placeholderTextColor="#666"
+        />
+        {busqueda.length > 0 && (
+          <TouchableOpacity onPress={() => handleSearch("")}>
+            <MaterialIcons name="close" size={20} color="#666" />
+          </TouchableOpacity>
+        )}
+      </View>
 
-      <Button
-        title="Nuevo Cliente"
-        onPress={() => router.push("/clientes/crear")}
-      />
+      <View style={styles.newButtonWrapper}>
+        <TouchableOpacity
+          style={styles.roundedButton}
+          onPress={() => router.push("/clientes/crear")}
+        >
+          <Text style={styles.mainButtonText}>NUEVO CLIENTE</Text>
+        </TouchableOpacity>
+      </View>
 
       <FlatList
         data={clientes}
         keyExtractor={(item: Cliente) => item.id.toString()}
         renderItem={({ item }) => (
-          <ClienteCard
-            cliente={item}
-            onDelete={eliminarCliente}
+          <ManagementCard
+            id={item.id}
+            title={item.nombre}
+            details={[
+              { label: "Dirección", value: item.direccion },
+              { label: "Teléfono", value: item.telefono },
+              {
+                label: "Saldo envases",
+                value: item.saldo_envases,
+                highlight: item.saldo_envases >= 10,
+              },
+            ]}
             onEdit={(id) => router.push(`/clientes/editar?id=${id}`)}
+            onDelete={eliminarCliente}
           />
         )}
-        style={{ marginTop: 10 }}
       />
     </SafeAreaView>
   );
@@ -113,12 +142,43 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     color: "#2C2C2C",
   },
-  searchInput: {
+  searchSection: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#fff",
     borderWidth: 2,
     borderColor: "#0288D1",
-    padding: 12,
     borderRadius: 10,
-    backgroundColor: "#fff",
     marginVertical: 10,
+    paddingHorizontal: 10,
+  },
+  searchIcon: {
+    marginRight: 5,
+  },
+  searchInput: {
+    flex: 1,
+    paddingVertical: 10,
+    fontSize: 16,
+    color: "#000",
+  },
+  newButtonWrapper: {
+    marginVertical: 15,
+  },
+  roundedButton: {
+    backgroundColor: "#0288D1",
+    borderRadius: 10,
+    height: 50,
+    justifyContent: "center",
+    alignItems: "center",
+    elevation: 3,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 3,
+  },
+  mainButtonText: {
+    color: "#FFFFFF",
+    fontWeight: "bold",
+    fontSize: 16,
   },
 });
