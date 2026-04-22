@@ -1,6 +1,7 @@
-import { Alert, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Alert, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import InputFiled from "../../components/InputFiled";
+import CustomButton from "../../components/CustomButton";
 import { useEffect, useState } from "react";
 import { ClienteRepository } from "../../database/repositories/clienteRepository";
 import { router, useLocalSearchParams } from "expo-router";
@@ -109,15 +110,7 @@ export default function EditarCliente() {
         onChangeText={setSaldoEnvases}
       />
 
-      <View style={styles.buttonWrapper}>
-        <TouchableOpacity
-          style={styles.roundedButton}
-          onPress={guardar}
-          activeOpacity={0.8}
-        >
-          <Text style={styles.buttonText}>ACTUALIZAR CLIENTE</Text>
-        </TouchableOpacity>
-      </View>
+      <CustomButton title="ACTUALIZAR CLIENTE" onPress={guardar} />
     </SafeAreaView>
   );
 }
@@ -134,27 +127,5 @@ const styles = StyleSheet.create({
     marginBottom: 40,
     textAlign: "center",
     color: "#0288D1",
-  },
-  buttonWrapper: {
-    marginTop: 30,
-    alignItems: "center",
-  },
-  roundedButton: {
-    backgroundColor: "#0288D1",
-    width: "100%",
-    height: 50,
-    borderRadius: 10,
-    justifyContent: "center",
-    alignItems: "center",
-    elevation: 4,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 3,
-  },
-  buttonText: {
-    color: "#FFFFFF",
-    fontSize: 16,
-    fontWeight: "bold",
   },
 });
