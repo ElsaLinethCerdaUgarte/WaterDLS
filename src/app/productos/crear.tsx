@@ -1,6 +1,7 @@
-import { Alert, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Alert, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import InputFiled from "../../components/InputFiled";
+import CustomButton from "../../components/CustomButton";
 import { useState } from "react";
 import { ProductRepository } from "../../database/repositories/productRepository";
 import { router } from "expo-router";
@@ -64,11 +65,7 @@ export default function CrearProductos() {
       />
       <InputFiled placeholder="Stock" value={stock} onChangeText={setStock} />
 
-      <View style={styles.buttonWrapper}>
-        <TouchableOpacity style={styles.roundedButton} onPress={guardar}>
-          <Text style={styles.buttonText}>GUARDAR PRODUCTO</Text>
-        </TouchableOpacity>
-      </View>
+      <CustomButton title="GUARDAR PRODUCTO" onPress={guardar} />
     </SafeAreaView>
   );
 }
@@ -85,27 +82,5 @@ const styles = StyleSheet.create({
     marginBottom: 40,
     textAlign: "center",
     color: "#0288D1",
-  },
-  buttonWrapper: {
-    marginTop: 30,
-    alignItems: "center",
-  },
-  roundedButton: {
-    backgroundColor: "#0288D1",
-    width: "100%",
-    height: 50,
-    borderRadius: 10,
-    justifyContent: "center",
-    alignItems: "center",
-    elevation: 4,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 3,
-  },
-  buttonText: {
-    color: "#FFFFFF",
-    fontSize: 16,
-    fontWeight: "bold",
   },
 });
