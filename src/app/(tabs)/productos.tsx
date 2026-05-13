@@ -134,9 +134,10 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   title: {
-    fontSize: 16,
+    fontSize: 24,
     fontWeight: "bold",
-    color: "#2C2C2C",
+    color: "#01579B",
+    marginBottom: 2,
   },
   searchSection: {
     flexDirection: "row",

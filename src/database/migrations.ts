@@ -3,6 +3,7 @@ import { db } from "./database";
 export const runMigrations = async () => {
   const database = await db; // Esperamos la conexión
   (await database).execAsync(`
+
 CREATE TABLE IF NOT EXISTS productos (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   nombre TEXT NOT NULL,
@@ -20,22 +21,24 @@ CREATE TABLE IF NOT EXISTS clientes (
   created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS ventas (
+CREATE TABLE IF NOT EXISTS ordenes (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   cliente_id INTEGER,
   total REAL NOT NULL,
   estado TEXT DEFAULT 'Pendiente',
   fecha TEXT DEFAULT CURRENT_TIMESTAMP,
+  envases_entregados INTEGER DEFAULT 0,
+  envases_recibidos INTEGER DEFAULT 0,
   FOREIGN KEY (cliente_id) REFERENCES clientes(id)
 );
 
-CREATE TABLE IF NOT EXISTS detalle_ventas (
+CREATE TABLE IF NOT EXISTS detalle_orden (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  venta_id INTEGER,
+  orden_id INTEGER,
   producto_id INTEGER,
   cantidad INTEGER NOT NULL,
   precio_unitario REAL NOT NULL,
-  FOREIGN KEY (venta_id) REFERENCES ventas(id),
+  FOREIGN KEY (orden_id) REFERENCES ordenes(id),
   FOREIGN KEY (producto_id) REFERENCES productos(id)
 );
 

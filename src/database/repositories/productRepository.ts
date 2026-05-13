@@ -36,6 +36,14 @@ export const ProductRepository = {
     ]);
   },
 
+  async adjustStock(id: number, cantidad: number) {
+    const database = await db;
+    await database.runAsync(
+      `UPDATE productos SET stock = stock + ? WHERE id=?`,
+      [cantidad, id]
+    );
+  },
+
   async update(id: number, nombre: string, precio: number, stock: number) {
     const database = await db;
     await database.runAsync(
