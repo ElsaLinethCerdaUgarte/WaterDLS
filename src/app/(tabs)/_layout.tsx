@@ -32,11 +32,11 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="ventas"
+        name="ordenes"
         options={{
-          title: "Ventas",
+          title: "Órdenes",
           tabBarIcon: ({ color, size }) => (
-            <Feather name="file-text" size={size} color={color} />
+            <Feather name="shopping-bag" size={size} color={color} />
           ),
         }}
       />
